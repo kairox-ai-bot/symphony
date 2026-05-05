@@ -54,6 +54,18 @@ defmodule SymphonyElixir.LifecycleArtifactsTest do
       assert brief =~ "## Acceptance Criteria"
       assert brief =~ "## Validation Plan"
 
+      validation = File.read!(Path.join(symphony_dir, "validation.md"))
+      assert validation =~ "# Validation Report — KAI-123"
+      assert validation =~ "Status: pending"
+      assert validation =~ "Failure taxonomy"
+      assert validation =~ "change | pre-existing | environment | dependency | permission | timeout | unknown"
+
+      pr = File.read!(Path.join(symphony_dir, "pr.md"))
+      assert pr =~ "# PR Handoff — KAI-123"
+      assert pr =~ "Status: not_started"
+      assert pr =~ "## Summary"
+      assert pr =~ "## Validation"
+
       events = File.read!(Path.join(symphony_dir, "events.jsonl"))
       assert [event_line] = String.split(events, "\n", trim: true)
       assert {:ok, event} = Jason.decode(event_line)

@@ -18,6 +18,8 @@ defmodule SymphonyElixir.LifecycleArtifacts do
          :ok <- write_json(Path.join(artifact_dir, "issue.json"), issue_payload(issue)),
          :ok <- write_json(Path.join(artifact_dir, "lifecycle.json"), lifecycle_payload(issue)),
          :ok <- File.write(Path.join(artifact_dir, "brief.md"), brief(issue)),
+         :ok <- File.write(Path.join(artifact_dir, "validation.md"), validation_report(issue)),
+         :ok <- File.write(Path.join(artifact_dir, "pr.md"), pr_handoff(issue)),
          :ok <- append_event(Path.join(artifact_dir, "events.jsonl"), issue) do
       :ok
     end
@@ -138,6 +140,51 @@ defmodule SymphonyElixir.LifecycleArtifacts do
     - [ ] Run the relevant targeted tests or build command.
     - [ ] Record results in `.symphony/validation.md`.
     - [ ] Classify failures as change, pre-existing, environment, dependency, permission, timeout, or unknown.
+    """
+  end
+
+  defp validation_report(issue) do
+    """
+    # Validation Report — #{issue.identifier}
+
+    Status: pending
+
+    ## Commands
+
+    - [ ] Record each validation command before handoff.
+
+    ## Results
+
+    - Pending validation run.
+
+    ## Failure taxonomy
+
+    Classify each failure as: change | pre-existing | environment | dependency | permission | timeout | unknown
+
+    ## Notes
+
+    - Keep this file updated before PR handoff or Linear transition.
+    """
+  end
+
+  defp pr_handoff(issue) do
+    """
+    # PR Handoff — #{issue.identifier}
+
+    Status: not_started
+
+    ## Summary
+
+    - Pending implementation summary.
+
+    ## Validation
+
+    - Pending validation evidence.
+
+    ## Links
+
+    - Issue: #{blank_to_placeholder(issue.url, "No issue URL recorded.")}
+    - PR: not_created
     """
   end
 

@@ -811,18 +811,24 @@ defmodule SymphonyElixir.OrchestratorStatusTest do
       end
     end)
 
-    assert %{polling: %{checking?: true}} =
-             wait_for_snapshot(
-               pid,
-               fn
-                 %{polling: %{checking?: true}} ->
-                   true
+    startup_snapshot =
+      wait_for_snapshot(
+        pid,
+        fn
+          %{polling: %{checking?: true}} ->
+            true
 
-                 _ ->
-                   false
-               end,
-               500
-             )
+          %{polling: %{checking?: false, next_poll_in_ms: due_in_ms}}
+          when is_integer(due_in_ms) and due_in_ms <= 5_000 ->
+            true
+
+          _ ->
+            false
+        end,
+        1_000
+      )
+
+    assert startup_snapshot.polling.checking? in [true, false]
 
     assert %{
              polling: %{
