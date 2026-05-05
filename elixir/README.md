@@ -150,6 +150,14 @@ codex:
   reload error until the file is fixed.
 - `server.port` or CLI `--port` enables the optional Phoenix LiveView dashboard and JSON API at
   `/`, `/api/v1/state`, `/api/v1/<issue_identifier>`, and `/api/v1/refresh`.
+- Each local workspace now gets a minimal `.symphony/` lifecycle bundle after `hooks.after_create`
+  completes:
+  - `issue.json`: normalized tracker snapshot
+  - `lifecycle.json`: schema version, phase/readiness, branch, PR/validation placeholders, blocker reason
+  - `brief.md`: implementation brief with problem/context/non-goals/validation plan
+  - `events.jsonl`: append-only lifecycle events
+- The dashboard/API includes lifecycle data from `.symphony/lifecycle.json` when a running or
+  retrying issue has a known local workspace path.
 
 ## Web dashboard
 

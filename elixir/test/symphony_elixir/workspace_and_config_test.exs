@@ -247,7 +247,8 @@ defmodule SymphonyElixir.WorkspaceAndConfigTest do
 
       assert {:ok, ^canonical_workspace} = Workspace.create_for_issue("MT-608")
       assert File.dir?(workspace)
-      assert {:ok, []} = File.ls(workspace)
+      assert {:ok, [".symphony"]} = File.ls(workspace)
+      assert File.dir?(Path.join(workspace, ".symphony"))
     after
       File.rm_rf(workspace_root)
     end
